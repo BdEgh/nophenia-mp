@@ -1,5 +1,3 @@
-# made by totobono4
-
 extends Node
 
 const MOD_LOADER_LOG := "override_mod_loader:Log: "
