@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://b6yfcoo7rd4rn"]
 
+[ext_resource type="PackedScene" uid="uid://2rgdg7vjnvh5" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/items/1420-MHz/bell/bell_scene.tscn" id="1_np0y0"]
+
 [node name="bone_attachment_collar" type="BoneAttachment3D" unique_id=537842239]
 transform = Transform3D(0.9990111, -0.040759373, 0.017943934, -0.00046578795, -0.4387219, -0.95728815, 0.04848174, 0.99727565, -0.39382827, 0, 0, 0)
 bone_name = "Neck"
 bone_idx = 3
 
-[node name="remote_transform_3d" type="RemoteTransform3D" parent="." unique_id=554077461]
+[node name="scale" type="Node3D" parent="." unique_id=1023434955]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
-remote_path = NodePath("../../../../../bell2/Armature_001/Skeleton3D/bell")
 
-[node name="remote_transform_3d2" type="RemoteTransform3D" parent="." unique_id=763852272]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
-remote_path = NodePath("../../../../../bell2/Armature_001/Skeleton3D/bell blue")
+[node name="bell2" parent="scale" unique_id=2065824123 instance=ExtResource("1_np0y0")]
+
+[editable path="scale/bell2"]

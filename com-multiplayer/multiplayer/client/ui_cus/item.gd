@@ -33,7 +33,7 @@ func _on_button_toggled(toggled_on: bool) -> void:
         if item.visible:
             cus.auto_disable(itype, iname)
         cus.shared_patcher._on_custom_item_visibility_changed()
-        cus.shared_patcher._on_ahoge_coverage_visibility_changed()
+        #cus.shared_patcher._on_ahoge_coverage_visibility_changed()
 
 func _on_button_mouse_entered() -> void:
     button.grab_focus()

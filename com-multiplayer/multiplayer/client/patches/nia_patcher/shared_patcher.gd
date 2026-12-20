@@ -13,11 +13,9 @@ var eye_fix_material = load(get_script().resource_path.get_base_dir() + "/player
 var items_glb = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/items/items_model.glb")
 #var heads_glb = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/items/heads.glb")
 
-var bell_scene = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/bell/bell_scene.tscn")
 var bell_bone_attachment_scene = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/bell/bell_bone_attachment.tscn")
 
 var christmas_hat_scene = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/christmas/merry_chwistmas.tscn")
-var christmas_hat_attachment_scene = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/christmas/merry_chwistmas_attachment.tscn")
 
 var items_cloth_sound = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/sfx/items_cloth.ogg")
 var squeak_sound = load(get_script().resource_path.get_base_dir() + "/items/1420-MHz/sfx/squeak.wav")
@@ -109,7 +107,7 @@ func _ready() -> void:
         if new_mesh.name in ["Hat", "Paws"]:
             neko_items.append(new_mesh)
         
-        if new_mesh.name in ["Hat", "Glasses round", "Glasses red"]:
+        if new_mesh.name in ["Hat", "Hat red", "Glasses round", "Glasses red"]:
             head_items.add_child(new_mesh)
         else:
             skeleton.add_child(new_mesh)
@@ -131,16 +129,15 @@ func _ready() -> void:
     items_root.queue_free()
     #heads_root.queue_free()
     
-    bell = bell_scene.instantiate()
-    model.add_child(bell)
-    skeleton.add_child(bell_bone_attachment_scene.instantiate())
+    bell = bell_bone_attachment_scene.instantiate()
+    skeleton.add_child(bell)
     
-    var bell_mesh = bell.get_node("Armature_001/Skeleton3D/bell")
+    var bell_mesh = bell.get_node("scale/bell2/Armature_001/Skeleton3D/bell")
     bell_mesh.name = "Bell"
     bell_mesh.chara = model
     item_meshes.append(bell_mesh)
     
-    var blue_bell_mesh = bell.get_node("Armature_001/Skeleton3D/bell blue")
+    var blue_bell_mesh = bell.get_node("scale/bell2/Armature_001/Skeleton3D/bell blue")
     blue_bell_mesh.name = "Blue Bell"
     blue_bell_mesh.chara = model
     blue_bell_mesh.visible = false
@@ -149,11 +146,10 @@ func _ready() -> void:
     var date = Time.get_date_dict_from_system()
     if [Time.MONTH_DECEMBER, Time.MONTH_JANUARY].has(date.month):
         var christmas_hat = christmas_hat_scene.instantiate()
-        model.add_child(christmas_hat)
-        skeleton.add_child(christmas_hat_attachment_scene.instantiate())
-        var christmas_hat_mesh = christmas_hat.get_node("Armature/Skeleton3D/Christmas hat")
+        skeleton.add_child(christmas_hat)
+        #head_items.add_child(christmas_hat)
+        var christmas_hat_mesh = christmas_hat.get_node("scale/merry_chwistmas/Armature/Skeleton3D/Christmas hat")
         item_meshes.append(christmas_hat_mesh)
-        head_items.add_child(christmas_hat_mesh)
         ahoge_coverage_nodes.append(christmas_hat_mesh)
     
     #if rain_boots:
@@ -162,6 +158,9 @@ func _ready() -> void:
         #item_meshes.append(umbrella_mesh)
         umbrella.visibility_changed.connect(_on_umbrella_visibility_changed.bind(umbrella))
         #umbrella_mesh.visibility_changed.connect(_on_umbrella_visibility_changed.bind(umbrella_mesh))
+    
+    for i: MeshInstance3D in ahoge_coverage_nodes:
+        i.visibility_changed.connect(_on_ahoge_coverage_visibility_changed)
     
     _stage_lit_items(item_meshes)
     _stage_lit_items(heads.values())

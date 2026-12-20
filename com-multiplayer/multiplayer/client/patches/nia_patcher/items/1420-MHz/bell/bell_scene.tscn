@@ -28,10 +28,10 @@ blend_shape_mode = 0
 
 [node name="bell2" unique_id=2065824123 instance=ExtResource("1_ueoi4")]
 
-[node name="Skeleton3D" parent="Armature_001" parent_id_path=PackedInt32Array(1599220225) index="0" unique_id=933012647]
+[node name="Skeleton3D" parent="Armature_001" parent_id_path=PackedInt32Array(745576453) index="0" unique_id=1080337318]
 modifier_callback_mode_process = 0
 
-[node name="bell" parent="Armature_001/Skeleton3D" index="0" unique_id=459262819 groups=["stage_lit"]]
+[node name="bell" parent="Armature_001/Skeleton3D" index="0" unique_id=733345530 groups=["stage_lit"]]
 script = ExtResource("3_uwjxm")
 
 [node name="jiggle" type="AudioStreamPlayer3D" parent="Armature_001/Skeleton3D/bell" index="0" unique_id=1619288129]
@@ -50,9 +50,9 @@ settings/0/individual_config = false
 settings/0/rotation_axis = 3
 settings/0/radius/value = 0.02
 settings/0/radius/damping_curve = null
-settings/0/stiffness/value = 2.25
+settings/0/stiffness/value = 2.8
 settings/0/stiffness/damping_curve = null
-settings/0/drag/value = 0.2
+settings/0/drag/value = 0.25
 settings/0/drag/damping_curve = null
 settings/0/gravity/value = 0.0
 settings/0/gravity/damping_curve = null
@@ -64,7 +64,7 @@ settings/0/joints/1/bone = 2
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 
-[node name="bell blue" parent="Armature_001/Skeleton3D" index="2" unique_id=1101584476 groups=["stage_lit"]]
+[node name="bell blue" parent="Armature_001/Skeleton3D" index="2" unique_id=247895624 groups=["stage_lit"]]
 mesh = SubResource("ArrayMesh_s31on")
 script = ExtResource("3_uwjxm")
 
