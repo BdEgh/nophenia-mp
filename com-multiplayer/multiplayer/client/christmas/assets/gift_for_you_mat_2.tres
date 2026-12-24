@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c67j8prtjve5"]
+
+[ext_resource type="Texture2D" uid="uid://cb4upsj0qka57" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps_2.png" id="1_q0hl0"]
+
+[resource]
+resource_name = "wraps"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_q0hl0")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

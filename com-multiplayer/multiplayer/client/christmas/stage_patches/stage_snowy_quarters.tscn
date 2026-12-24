@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bspevpbxlqepk"]
+
+[ext_resource type="PackedScene" uid="uid://bu6pn07ojxbx0" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_interactable.tscn" id="1_abaya"]
+[ext_resource type="Texture2D" uid="uid://jwdp08cmt1xy" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png" id="2_egebc"]
+[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/art.gd" id="3_djywo"]
+[ext_resource type="PackedScene" uid="uid://b2kehs7c5c4d2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_static.tscn" id="4_qhwhg"]
+[ext_resource type="PackedScene" uid="uid://dli1n7humdgbj" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle.glb" id="5_genqr"]
+[ext_resource type="Script" uid="uid://ghug2yhvl1jx" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/candle.gd" id="6_onx5l"]
+[ext_resource type="Texture2D" uid="uid://c86qtnyvsp2vp" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle_top_2.png" id="7_4a8av"]
+
+[sub_resource type="Resource" id="Resource_hpifw"]
+script = ExtResource("3_djywo")
+picture = ExtResource("2_egebc")
+author = "1"
+metadata/_custom_type_script = "uid://bfu74ie36f3l2"
+
+[sub_resource type="Resource" id="Resource_n8714"]
+script = ExtResource("3_djywo")
+picture = ExtResource("2_egebc")
+author = "2"
+metadata/_custom_type_script = "uid://bfu74ie36f3l2"
+
+[sub_resource type="Resource" id="Resource_45f05"]
+script = ExtResource("3_djywo")
+picture = ExtResource("2_egebc")
+author = "3"
+metadata/_custom_type_script = "uid://bfu74ie36f3l2"
+
+[sub_resource type="Resource" id="Resource_tf2gi"]
+script = ExtResource("3_djywo")
+picture = ExtResource("2_egebc")
+author = "4"
+metadata/_custom_type_script = "uid://bfu74ie36f3l2"
+
+[sub_resource type="Shader" id="Shader_ns6k0"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled, depth_prepass_alpha;
+
+uniform vec3 wind_direction = vec3(1.0, 0.0, 0.0);
+uniform float wind_strength = 0.5;
+uniform float wind_speed = 1.0;
+uniform float wind_frequency = 1.0;
+uniform float emissive = 0.0;
+uniform sampler2D tex: source_color,filter_linear_mipmap_anisotropic;
+uniform float height_start = 1.0;
+uniform float height_influence = 20.0;
+uniform float alpha = 1.0;
+
+void vertex() {
+    float time_factor = TIME * wind_speed;
+    float wind_effect = sin(VERTEX.y * wind_frequency + time_factor) * wind_strength;
+    float height_factor = smoothstep(height_start, height_start + height_influence, VERTEX.y);
+    VERTEX += wind_direction * wind_effect * height_factor;
+}
+
+void fragment() {
+    vec4 albedo_tex = texture(tex, UV);
+    ALBEDO = albedo_tex.rgb;
+    ALPHA = albedo_tex.a;
+    float wind_color = sin(TIME * wind_speed * 0.5) * 0.05;
+    ALBEDO += vec3(wind_color, wind_color * 0.7, 0.0);
+    EMISSION = ALBEDO * emissive;
+    ALPHA *= alpha;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n8714"]
+render_priority = 0
+shader = SubResource("Shader_ns6k0")
+shader_parameter/wind_direction = Vector3(1, 0.105, 0)
+shader_parameter/wind_strength = 0.2
+shader_parameter/wind_speed = 1.02
+shader_parameter/wind_frequency = 1.0
+shader_parameter/emissive = 0.0
+shader_parameter/tex = ExtResource("7_4a8av")
+shader_parameter/height_start = -0.035
+shader_parameter/height_influence = 0.615
+shader_parameter/alpha = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_chgtf"]
+material = SubResource("ShaderMaterial_n8714")
+size = Vector2(0.125, 0.225)
+subdivide_width = 4
+subdivide_depth = 8
+
+[node name="overrides" type="Node3D" unique_id=1837015221]
+
+[node name="gifts" type="Node3D" parent="." unique_id=1131435952]
+
+[node name="gift_inter" parent="gifts" unique_id=939432655 instance=ExtResource("1_abaya")]
+transform = Transform3D(1, 7.450581e-09, 0, 2.9802322e-08, 1.0000001, 2.6077032e-08, 0, -1.8626451e-08, 1, -4.9954343, -0.32245082, 2.3520837)
+
+[node name="gift_inter2" parent="gifts" unique_id=1094272916 instance=ExtResource("1_abaya")]
+transform = Transform3D(1, 7.450581e-09, 0, 2.9802322e-08, 1.0000001, 2.6077032e-08, 0, -1.8626451e-08, 1, -4.995434, -0.32245076, 4.4203863)
+contains = SubResource("Resource_hpifw")
+selected = 2
+
+[node name="gift_inter3" parent="gifts" unique_id=1870717058 instance=ExtResource("1_abaya")]
+transform = Transform3D(1, 7.450581e-09, 0, 2.9802322e-08, 1.0000001, 2.6077032e-08, 0, -1.8626451e-08, 1, -4.9954343, -0.3224507, 6.526092)
+contains = SubResource("Resource_n8714")
+selected = 3
+
+[node name="gift_inter4" parent="gifts" unique_id=244663459 instance=ExtResource("1_abaya")]
+transform = Transform3D(1, 7.450581e-09, 0, 2.9802322e-08, 1.0000001, 2.6077032e-08, 0, -1.8626451e-08, 1, -4.9954343, -0.32245064, 8.741014)
+contains = SubResource("Resource_45f05")
+selected = 4
+
+[node name="gift_inter5" parent="gifts" unique_id=626858397 instance=ExtResource("1_abaya")]
+transform = Transform3D(1, 7.450581e-09, 0, 2.9802322e-08, 1.0000001, 2.6077032e-08, 0, -1.8626451e-08, 1, -3.2708127, -0.32245052, 8.741014)
+contains = SubResource("Resource_tf2gi")
+selected = 0
+
+[node name="static" type="Node3D" parent="gifts" unique_id=1285567657]
+
+[node name="rack" type="Node3D" parent="gifts/static" unique_id=30154169]
+transform = Transform3D(-0.9995599, 0, 0.029666215, 0, 1.0000001, 0, -0.029666211, 0, -0.99956, -3.2008412, -0.2959749, -1.1208384)
+
+[node name="gift" parent="gifts/static/rack" unique_id=2018811989 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1.0000001, 0, 0, 0)
+
+[node name="gift2" parent="gifts/static/rack" unique_id=1571096294 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(0.8406212, 0.36053357, 0.4041923, 0.04499385, 0.6971972, -0.715466, -0.5397513, 0.619622, 0.56985706, 0.30213594, 0.04631664, 0.37907457)
+selected = 1
+
+[node name="gift3" parent="gifts/static/rack" unique_id=1868805914 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(-0.082223594, 0.5759771, 0.81332034, -0.015174187, 0.81526566, -0.57888865, -0.99649864, -0.059939772, -0.058294058, 0.5033914, 0.10284853, -0.20083259)
+selected = 2
+
+[node name="gift4" parent="gifts/static" unique_id=2114671361 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(-0.6474658, 7.450581e-09, 0.33717656, -2.9802322e-08, 0.7300001, -3.7252903e-09, -0.33717656, -1.1175871e-08, -0.6474659, -3.3511162, 0.28048122, -3.6558723)
+selected = 4
+
+[node name="gift5" parent="gifts/static" unique_id=568142815 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(0.6614521, -0.14505652, -0.27265328, 0.030691236, 0.6721525, -0.28314117, 0.3073098, 0.24509078, 0.6151352, -3.2560077, 0.23865072, -3.3113842)
+selected = 3
+
+[node name="gift6" parent="gifts/static" unique_id=34478629 instance=ExtResource("4_qhwhg")]
+transform = Transform3D(0.45872328, -0.05580171, 0.49885783, 0.017863424, 0.67717195, 0.059321485, -0.5016511, -0.026912997, 0.4582814, -0.9979517, 0.005910173, 0.43699515)
+
+[node name="candle" parent="." unique_id=26561508 instance=ExtResource("5_genqr")]
+transform = Transform3D(-0.04857691, 0, -0.84861094, 0, 0.85000014, 0, 0.84861094, 0, -0.04857691, -3.3495784, 0.19889535, -2.0837946)
+script = ExtResource("6_onx5l")
+
+[node name="Candle" parent="candle" index="0" unique_id=764480123]
+transform = Transform3D(0.29815084, 0, 0.38253248, 0, 0.485, 0, -0.38253248, 0, 0.29815084, 0, 0, 0)
+
+[node name="Candle_long" parent="candle" index="1" unique_id=79051210]
+visible = false
+
+[node name="Candle_small" parent="candle" index="2" unique_id=153274100]
+visible = false
+
+[node name="timer" type="Timer" parent="candle" unique_id=1389990146]
+one_shot = true
+autostart = true
+
+[node name="flame" type="MeshInstance3D" parent="candle" unique_id=2080606787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30712488, -0.0034644604)
+mesh = SubResource("QuadMesh_chgtf")
+
+[node name="light" type="OmniLight3D" parent="candle/flame" unique_id=1994484859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+light_color = Color(0.5587667, 0.39910844, 0.15250725, 1)
+light_energy = 0.643
+
+[connection signal="timeout" from="candle/timer" to="candle" method="_on_timer_timeout"]
+
+[editable path="candle"]

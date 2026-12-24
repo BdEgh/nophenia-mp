@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://bu6pn07ojxbx0"]
+
+[ext_resource type="Script" uid="uid://7qew3gpcbj2j" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_interactable.gd" id="1_al1ga"]
+[ext_resource type="Texture2D" uid="uid://jwdp08cmt1xy" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png" id="2_7vf7o"]
+[ext_resource type="PackedScene" uid="uid://t4hee6103spf" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u.glb" id="2_ht0bm"]
+[ext_resource type="Script" uid="uid://c72sn4sy7ordc" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/controller.gd" id="3_4vjsn"]
+[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/art.gd" id="3_kthaw"]
+[ext_resource type="Script" uid="uid://c8w0ndqg36noa" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/moves/rotation.gd" id="4_klxdc"]
+[ext_resource type="Script" uid="uid://belrmcidwbf8m" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/moves/sinwave.gd" id="5_141tm"]
+[ext_resource type="Texture2D" uid="uid://dfn7o42wd7d2d" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/item_glow_2.png" id="5_vskpl"]
+[ext_resource type="Material" uid="uid://dkk2p6oxldhv1" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/glow_shader_mat.tres" id="7_4vjsn"]
+
+[sub_resource type="Resource" id="Resource_fhgva"]
+script = ExtResource("3_kthaw")
+picture = ExtResource("2_7vf7o")
+author = "1420-MHz"
+metadata/_custom_type_script = "uid://bfu74ie36f3l2"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hpifw"]
+radius = 0.35
+height = 1.0
+
+[sub_resource type="Resource" id="Resource_yqt27"]
+script = ExtResource("4_klxdc")
+degrees_per_second = 30.0
+metadata/_custom_type_script = "uid://c8w0ndqg36noa"
+
+[sub_resource type="Resource" id="Resource_vskpl"]
+script = ExtResource("5_141tm")
+amplitude = 0.1
+metadata/_custom_type_script = "uid://belrmcidwbf8m"
+
+[sub_resource type="QuadMesh" id="QuadMesh_4vjsn"]
+material = ExtResource("7_4vjsn")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="Shader" id="Shader_4vjsn"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.8.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx, depth_test_disabled;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform float proximity_fade_distance : hint_range(0.0, 4096.0, 0.01);
+
+uniform float distance_fade_min : hint_range(0.0, 4096.0, 0.01);
+uniform float distance_fade_max : hint_range(0.0, 4096.0, 0.01);
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform sampler2D texture_emission : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform vec4 emission : source_color;
+uniform float emission_energy : hint_range(0.0, 100.0, 0.01);
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+    UV = UV * uv1_scale.xy + uv1_offset.xy;
+
+    // Billboard Mode: Enabled
+    MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+            MAIN_CAM_INV_VIEW_MATRIX[0],
+            MAIN_CAM_INV_VIEW_MATRIX[1],
+            MAIN_CAM_INV_VIEW_MATRIX[2],
+            MODEL_MATRIX[3]);
+    MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
+}
+
+void fragment() {
+    vec2 base_uv = UV;
+
+    vec4 albedo_tex = texture(texture_albedo, base_uv);
+    ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+    float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+    METALLIC = metallic_tex * metallic;
+    SPECULAR = specular;
+
+    vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+    float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+    ROUGHNESS = roughness_tex * roughness;
+
+    // Emission: Enabled
+    vec3 emission_tex = texture(texture_emission, base_uv).rgb;
+    // Emission Operator: Add
+    EMISSION = (emission.rgb + emission_tex) * emission_energy;
+    ALPHA *= albedo.a * albedo_tex.a;
+
+    // Proximity Fade: Enabled
+    float proximity_depth_tex = textureLod(depth_texture, SCREEN_UV, 0.0).r;
+    vec4 proximity_ndc = OUTPUT_IS_SRGB ? vec4(vec3(SCREEN_UV, proximity_depth_tex) * 2.0 - 1.0, 1.0) : vec4(SCREEN_UV * 2.0 - 1.0, proximity_depth_tex, 1.0);
+    vec4 proximity_view_pos = INV_PROJECTION_MATRIX * proximity_ndc;
+    proximity_view_pos.xyz /= proximity_view_pos.w;
+    ALPHA *= clamp(1.0 - smoothstep(proximity_view_pos.z + proximity_fade_distance, proximity_view_pos.z, VERTEX.z), 0.0, 1.0);
+
+    // Distance Fade: Pixel Alpha
+    ALPHA *= 1.0 - smoothstep(distance_fade_min, distance_fade_max, length(VERTEX));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vwv1"]
+render_priority = 2
+shader = SubResource("Shader_4vjsn")
+shader_parameter/albedo = Color(0.81960785, 0.77254903, 0.7019608, 0.47058824)
+shader_parameter/texture_albedo = ExtResource("5_vskpl")
+shader_parameter/proximity_fade_distance = 0.2
+shader_parameter/distance_fade_min = 14.99999966472
+shader_parameter/distance_fade_max = 19.99999955296
+shader_parameter/albedo_texture_size = Vector2i(38, 38)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0.93675876, 0.74941164, 0.35045245, 1)
+shader_parameter/emission_energy = 0.4499999899416
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3ahtj"]
+material = SubResource("ShaderMaterial_2vwv1")
+size = Vector2(2, 2)
+
+[node name="GiftInteractable" type="Node3D" unique_id=939432655]
+script = ExtResource("1_al1ga")
+contains = SubResource("Resource_fhgva")
+selected = 1
+
+[node name="static_body_3d" type="StaticBody3D" parent="." unique_id=466175762]
+collision_layer = 512
+
+[node name="collision_shape_3d" type="CollisionShape3D" parent="static_body_3d" unique_id=168860496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5274488, 0)
+shape = SubResource("CapsuleShape3D_hpifw")
+
+[node name="moving_object" type="Node3D" parent="." unique_id=1880864864]
+script = ExtResource("3_4vjsn")
+move_enabled = true
+movement_patterns = [SubResource("Resource_yqt27"), SubResource("Resource_vskpl")]
+metadata/_custom_type_script = "uid://c72sn4sy7ordc"
+
+[node name="omni_light_3d" type="OmniLight3D" parent="moving_object" unique_id=86998450]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0, 1.0302305, 0.24582966)
+light_color = Color(0.81960785, 0.77254903, 0.7019608, 1)
+light_energy = 0.3
+omni_range = 1.2
+
+[node name="gift_for_u" parent="moving_object" unique_id=413527930 instance=ExtResource("2_ht0bm")]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.21213204, -0.21213204, 0, 0.21213204, 0.21213204, 0, 0.5177398, 0)
+
+[node name="gift_1" parent="moving_object/gift_for_u" index="0" unique_id=1467517833]
+visible = false
+
+[node name="gift_3" parent="moving_object/gift_for_u" index="2" unique_id=620927072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+visible = false
+
+[node name="gift_4" parent="moving_object/gift_for_u" index="3" unique_id=1866104430]
+visible = false
+
+[node name="gift_5" parent="moving_object/gift_for_u" index="4" unique_id=1357949847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24033213, -0.63222384)
+visible = false
+
+[node name="glow_1" type="MeshInstance3D" parent="moving_object" unique_id=1755787472]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.21213204, -0.21213204, 0, 0.21213204, 0.21213204, 0, 0.5177398, 0)
+mesh = SubResource("QuadMesh_4vjsn")
+skeleton = NodePath("../gift_for_u")
+
+[node name="glow_2" type="MeshInstance3D" parent="moving_object" unique_id=1809384743]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.21213204, -0.21213204, 0, 0.21213204, 0.21213204, 0, 0.5177398, 0)
+mesh = SubResource("QuadMesh_3ahtj")
+skeleton = NodePath("../gift_for_u")
+
+[editable path="moving_object/gift_for_u"]

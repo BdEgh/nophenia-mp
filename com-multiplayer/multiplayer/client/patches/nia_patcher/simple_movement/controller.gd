@@ -1,5 +1,5 @@
 class_name MovingObject
-extends Node
+extends Node3D
 
 @export var move_enabled: bool = false
 @export var movement_patterns: Array = []
@@ -16,6 +16,7 @@ func _physics_process(delta):
         return
     
     time += delta
+    time = fmod(time, 100000)
     self.transform = base_transform
     var total_offset = Vector3.ZERO
     var total_rotation = Vector3.ZERO

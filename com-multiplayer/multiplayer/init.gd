@@ -1,6 +1,7 @@
 extends Node
 
 var chat_ui_layer_res := load(get_script().resource_path.get_base_dir() + "/client/chat_ui_layer.tscn")
+var collectable_ui_res := load(get_script().resource_path.get_base_dir() + "/client/christmas/collectable_core.tscn")
 var client_res := load(get_script().resource_path.get_base_dir() + "/client/client.tscn")
 var network_server_res := load(get_script().resource_path.get_base_dir() + "/server/server.tscn")
 var network_client_res := load(get_script().resource_path.get_base_dir() + "/client/client_api.gd")
@@ -10,6 +11,7 @@ var remote_loader_res := load(get_script().resource_path.get_base_dir() + "/webs
 signal client_loaded
 
 var chat: CanvasLayer
+var collectable: Control
 var client: Node
 var network_server: Node
 var network_client: Node
@@ -58,6 +60,9 @@ func _ready() -> void:
     
     chat = chat_ui_layer_res.instantiate()
     add_child(chat)
+    
+    collectable = collectable_ui_res.instantiate()
+    add_child(collectable)
     
     mod_version = _get_mod_version()
     if mod_version.ends_with(".0"):

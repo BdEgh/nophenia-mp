@@ -1,6 +1,8 @@
 extends interactable
 class_name patched_interactable
 
+@export var gift_root: Node3D
+
 func interact() -> bool:
     var nia := get_tree().get_first_node_in_group("player")
     if !is_trigger:
@@ -22,6 +24,10 @@ func interact() -> bool:
                         change_stage(config.last_visited)
                     else:
                         change_stage(_to_stage)
+                67:
+                    audio.play_snd(_interact_sfx, -1.0, 0.2)
+                    gift_root.taken()
+                    return false
                 _:
                     if "toggle_umbrella" in nia:
                         nia.toggle_umbrella(false)

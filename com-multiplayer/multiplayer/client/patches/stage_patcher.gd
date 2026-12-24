@@ -5,6 +5,17 @@ var patched_interactable_res := load(get_script().resource_path.get_base_dir() +
 func _ready() -> void:
     _patch_beach()
     _find_interactable(get_tree().root)
+    var date = Time.get_date_dict_from_system()
+    #if [Time.MONTH_DECEMBER, Time.MONTH_JANUARY].has(date.month):
+    #    _add_christmas_stuff()
+
+func _add_christmas_stuff() -> void:
+    var current_scene: String = game.active_stage.scene_file_path.get_file()
+    var patches_dir: String = get_script().resource_path.get_base_dir().path_join("../christmas/stage_patches/")
+    var patched_file_path = patches_dir.path_join(current_scene)
+    if FileAccess.file_exists(patched_file_path):
+        var overrides = load(patched_file_path).instantiate()
+        game.active_stage.add_child(overrides)
 
 # :emiwaHmph:
 func _patch_beach():

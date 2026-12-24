@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://brtvhrd81focg"]
+
+[ext_resource type="Texture2D" uid="uid://m6q0sgpip0ey" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/item_glow_1.png" id="1_dvvd4"]
+
+[resource]
+render_priority = 2
+transparency = 1
+no_depth_test = true
+albedo_color = Color(0.81960785, 0.77254903, 0.7019608, 0.39215687)
+albedo_texture = ExtResource("1_dvvd4")
+emission_enabled = true
+emission = Color(0.81960785, 0.77254903, 0.7019608, 1)
+emission_energy_multiplier = 0.4
+billboard_mode = 1
+proximity_fade_enabled = true
+proximity_fade_distance = 0.2
+distance_fade_mode = 1
+distance_fade_min_distance = 10.0
+distance_fade_max_distance = 15.0
