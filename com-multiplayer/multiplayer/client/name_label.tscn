@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dn3isfbpp2bt0"]
+
+[node name="NameLabel" type="Label3D" unique_id=402152271]
+billboard = 1
+render_priority = 4
+outline_render_priority = 3
+text = "Player"
+outline_size = 8

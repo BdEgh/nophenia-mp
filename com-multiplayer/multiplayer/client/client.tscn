@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://bt46hjd17o5sm" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/nia_patcher.gd" id="1_tohbr"]
 [ext_resource type="Script" uid="uid://dh0aqr8wjfv8k" path="res://mods-unpacked/com-multiplayer/multiplayer/client/player_sync.gd" id="3_kyvqp"]
 [ext_resource type="Script" uid="uid://chitco7k3077c" path="res://mods-unpacked/com-multiplayer/multiplayer/client/puppet_manager.gd" id="4_e5r0x"]
-[ext_resource type="PackedScene" uid="uid://c8vx7m2n3qp4k" path="res://mods-unpacked/com-multiplayer/multiplayer/client/puppet.tscn" id="5_nlodm"]
 
 [node name="Cleint" type="Node" unique_id=1384647490]
 
@@ -26,4 +25,3 @@ update_rate = 0.1
 
 [node name="PuppetManager" type="Node" parent="." unique_id=1389354055]
 script = ExtResource("4_e5r0x")
-puppet_scene = ExtResource("5_nlodm")

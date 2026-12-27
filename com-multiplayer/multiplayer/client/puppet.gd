@@ -3,12 +3,18 @@ extends CharacterBody3D
 
 var meow_sfx = load(get_script().resource_path.get_base_dir() + "/patches/nia_patcher/items/1420-MHz/sfx/meow0.wav")
 var shared_patcher_res = load(get_script().resource_path.get_base_dir() + "/patches/nia_patcher/shared_patcher.gd")
+var name_label_res: PackedScene = load(get_script().resource_path.get_base_dir() + "/name_label.tscn")
+var chat_bubble_res: PackedScene = load(get_script().resource_path.get_base_dir() + "/ui_chat/3d_chat_bubble.tscn")
+
+@export var id: int = 0
 
 @export var interpolation_speed: float = 10.0
 @export var rotation_speed: float = 15.0
 @export var extrapolation_enabled: bool = true
 @export var max_extrapolation_time: float = 0.3
 
+var name_label: Label3D
+var player_name: String = ""
 var shared_patcher: Node
 
 var target_position: Vector3 = Vector3.ZERO
@@ -77,10 +83,34 @@ func _vanilla_ready_parts() -> void:
     pass
 
 func _ready():
+    var mp = get_tree().get_first_node_in_group("mp")
+    mp.nicknames_visibility_changed.connect(_on_nickname_visibility_changed)
     shared_patcher.model = self
     add_child(shared_patcher)
+    name_label = name_label_res.instantiate()
+    name_label.global_position.y = 1.6
+    name_label.visible = mp.mp_nicknames_visible
+    add_child(name_label)
     _vanilla_ready_parts()
     playback.travel("idle_walk_run")
+
+func _on_nickname_visibility_changed(v: bool) -> void:
+    name_label.visible = v
+
+func set_player_name(value: String) -> void:
+    player_name = value
+    if name_label:
+        name_label.text = value
+
+func show_chat_message(text: String, sender: String):
+    if text.begins_with("DO:"):
+        return
+    
+    var chat_bubble = chat_bubble_res.instantiate()
+    chat_bubble.global_position = head.global_position + Vector3(0, 1.75, 0)
+    game.active_stage.add_child(chat_bubble)
+    chat_bubble.set_message(text, sender)
+    audio.play_snd_spatial(game.loadres("phone_keypad_short"), head.global_position, 15.0, -1, 1, "snd")
 
 func _physics_process(delta: float):
     time_since_last_update += delta

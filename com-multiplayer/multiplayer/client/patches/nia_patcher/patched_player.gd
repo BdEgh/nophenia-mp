@@ -102,6 +102,9 @@ func _unhandled_input(event: InputEvent) -> void:
         no()
     if event is InputEventKey and event.pressed and event.keycode == KEY_U:
         umbrella_toggle()
+    if event is InputEventKey and event.pressed and event.keycode == KEY_MINUS:
+        var mp = get_tree().get_first_node_in_group("mp")
+        mp.mp_nicknames_visible = not mp.mp_nicknames_visible
     super(event)
 
 func no():
@@ -178,8 +181,7 @@ func _suppress_impact() -> float:
     for puppet in puppet_manager.puppets.values():
         if not puppet:
             continue
-        var pup_body = puppet.get_node("nia")
-        nearest = min(nearest, global_position.distance_to(pup_body.global_position))
+        nearest = min(nearest, global_position.distance_to(puppet.global_position))
     return clampf(inverse_lerp(6.0, 2.0, nearest), 0.0, 1.0)
 
 func _suppress_vignette(impact: float, delta: float) -> void:

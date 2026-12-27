@@ -14,7 +14,6 @@ signal puppets_cleared()
         if client == null:
             clear_all_puppets()
         _connect_client()
-@export var puppet_scene: PackedScene
 
 var stage_node: stage
 
@@ -76,13 +75,12 @@ func _on_player_message(player_id: int, message: String, player_name: String):
             _handle_puppet_action(puppet, action)
 
 func _handle_puppet_action(puppet, action: String):
-    var pup = puppet.nia_instance
-    var sp = pup.shared_patcher
+    var sp = puppet.shared_patcher
     match action:
         "HOWL":
-            pup.howl()
+            puppet.howl()
         "MEOW":
-            pup.meow()
+            puppet.meow()
         "DAMAGE":
             sp.damage(true)
         "WOW":
@@ -114,15 +112,39 @@ func _resolve_name(player_id: int, player_name: String) -> String:
         return player_name
     return str(player_id)
 
+func _remove_unwanted_nodes(node: Node):
+    var nodes_to_remove = [
+        "photo_mode_layer",
+        "indicator_layer",
+        "freecam",
+        "pause_menu",
+        "cam_box",
+        "remote_transform_3d",
+        "freecam_idle_timer",
+        "fall_velocity"
+    ]
+    for node_name in nodes_to_remove:
+        var child = node.get_node_or_null(node_name)
+        if child:
+            child.free()
+
+func create_puppet(player_id: int, player_name: String) -> CharacterBody3D:
+    var nia_scene = load("res://resource/nia.tscn")
+    var puppet = nia_scene.instantiate()
+    puppet.set_script(load(get_script().resource_path.get_base_dir() + "/puppet.gd"))
+    _remove_unwanted_nodes(puppet)
+    
+    puppet.id = player_id
+    puppet.name = str(player_id)
+    puppet.set_player_name(_resolve_name(player_id, player_name))
+    stage_node.add_child(puppet)
+    return puppet
+
 func _spawn_puppet(player_id: int, state, player_name: String):
     if not game.active_stage or state.get_world_hash() != game.active_stage.stage_name.hash():
         return
     
-    var puppet = puppet_scene.instantiate()
-    puppet.id = player_id
-    puppet.name = str(player_id)
-    stage_node.add_child(puppet)
-    puppet.set_player_name(_resolve_name(player_id, player_name))
+    var puppet := create_puppet(player_id, player_name)
     if state.has_position():
         var pos_data = state.get_position().get_vector()
         if pos_data.size() >= 3:
@@ -149,7 +171,7 @@ func get_puppet(player_id: int) -> Node:
 func get_all_puppets() -> Array[CharacterBody3D]:
     var result: Array[CharacterBody3D] = []
     for puppet in puppets.values():
-        result.append(puppet.nia_instance)
+        result.append(puppet)
     return result
 
 func get_puppet_count() -> int:

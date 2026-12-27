@@ -46,6 +46,7 @@ func _disconnect_client() -> void:
 
 func _trailing_prefix():
     var m = emoji_prefix_regex.search(message_input.text)
+    @warning_ignore("incompatible_ternary")
     return m.get_string(1) if m != null else null
 
 func _on_emoji_timer_timeout() -> void:

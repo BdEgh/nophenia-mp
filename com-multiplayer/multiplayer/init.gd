@@ -9,6 +9,7 @@ var mp_version_res := load(get_script().resource_path.get_base_dir() + "/client/
 var remote_loader_res := load(get_script().resource_path.get_base_dir() + "/webserver/remote_loader.gd")
 
 signal client_loaded
+signal nicknames_visibility_changed(visible: bool)
 
 var chat: CanvasLayer
 var collectable: Control
@@ -27,6 +28,10 @@ var default_name: String = [
     "berry", "honey", "sugar",
     "kiwi", "mango", "orange"
 ].pick_random()
+var mp_nicknames_visible := true :
+    set(v):
+        mp_nicknames_visible = v
+        nicknames_visibility_changed.emit(mp_nicknames_visible)
 
 var steam: Object
 var self_steam_id: int

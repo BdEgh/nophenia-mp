@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://j6qvnuf45ky5" path="res://mods-unpacked/com-multiplayer/multiplayer/client/ui_chat/3d_chat_bubble.gd" id="1_qhtkx"]
 
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_rxdc6"]
 viewport_path = NodePath("Sprite/sub_viewport")
 
@@ -27,9 +26,9 @@ script = ExtResource("1_qhtkx")
 [node name="Sprite" type="Sprite3D" parent="." unique_id=1779035439]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 1.536, 0)
 billboard = 2
-alpha_cut = 2
-texture_filter = 0
-render_priority = -1
+double_sided = false
+alpha_cut = 1
+render_priority = 3
 texture = SubResource("ViewportTexture_rxdc6")
 
 [node name="sub_viewport" type="SubViewport" parent="Sprite" unique_id=1866939832]
