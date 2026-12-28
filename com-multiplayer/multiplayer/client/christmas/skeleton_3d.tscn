@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b8f3oxlcj40w0"]
+
+[ext_resource type="Script" uid="uid://djq3w4k00ccl6" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/skeleton_3d.gd" id="1_jqe25"]
+
+[node name="skeleton_3d" type="Skeleton3D" unique_id=1192263861]
+bones/0/name = "Root"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Tip"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+script = ExtResource("1_jqe25")
+
+[node name="spring_bone_simulator_3d" type="SpringBoneSimulator3D" parent="." unique_id=1656343777]
+setting_count = 1
+settings/0/root_bone_name = "Root"
+settings/0/root_bone = 0
+settings/0/end_bone_name = "Tip"
+settings/0/end_bone = 1
+settings/0/extend_end_bone = false
+settings/0/center_from = 0
+settings/0/individual_config = false
+settings/0/rotation_axis = 3
+settings/0/radius/value = 0.02
+settings/0/radius/damping_curve = null
+settings/0/stiffness/value = 4.0
+settings/0/stiffness/damping_curve = null
+settings/0/drag/value = 0.75
+settings/0/drag/damping_curve = null
+settings/0/gravity/value = 0.0
+settings/0/gravity/damping_curve = null
+settings/0/gravity/direction = Vector3(0, -1, 0)
+settings/0/joints/0/bone_name = "Root"
+settings/0/joints/0/bone = 0
+settings/0/joints/1/bone_name = "Tip"
+settings/0/joints/1/bone = 1
+settings/0/enable_all_child_collisions = true
+settings/0/exclude_collision_count = 0
+
+[node name="bone_attachment_3d" type="BoneAttachment3D" parent="." unique_id=453022738]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bone_name = "Tip"
+bone_idx = 1

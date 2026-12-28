@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://bu6pn07ojxbx0"]
 
 [ext_resource type="Script" uid="uid://7qew3gpcbj2j" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_interactable.gd" id="1_al1ga"]
-[ext_resource type="Texture2D" uid="uid://jwdp08cmt1xy" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png" id="2_7vf7o"]
-[ext_resource type="PackedScene" uid="uid://t4hee6103spf" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u.glb" id="2_ht0bm"]
+[ext_resource type="PackedScene" uid="uid://t4hee6103spf" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u.glb" id="2_ht0bm"]
+[ext_resource type="PackedScene" uid="uid://cbuo7gpm0rtyr" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/drawings/drawing_1.glb" id="2_uvego"]
 [ext_resource type="Script" uid="uid://c72sn4sy7ordc" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/controller.gd" id="3_4vjsn"]
-[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/art.gd" id="3_kthaw"]
+[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/item_res.gd" id="3_kthaw"]
 [ext_resource type="Script" uid="uid://c8w0ndqg36noa" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/moves/rotation.gd" id="4_klxdc"]
 [ext_resource type="Script" uid="uid://belrmcidwbf8m" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/moves/sinwave.gd" id="5_141tm"]
 [ext_resource type="Texture2D" uid="uid://dfn7o42wd7d2d" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/item_glow_2.png" id="5_vskpl"]
-[ext_resource type="Material" uid="uid://dkk2p6oxldhv1" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/glow_shader_mat.tres" id="7_4vjsn"]
+[ext_resource type="Material" uid="uid://dkk2p6oxldhv1" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/glow_shader_mat.tres" id="7_4vjsn"]
 
 [sub_resource type="Resource" id="Resource_fhgva"]
 script = ExtResource("3_kthaw")
-picture = ExtResource("2_7vf7o")
+item = ExtResource("2_uvego")
 author = "1420-MHz"
 metadata/_custom_type_script = "uid://bfu74ie36f3l2"
 
@@ -165,17 +165,17 @@ omni_range = 1.2
 unique_name_in_owner = true
 transform = Transform3D(0.3, 0, 0, 0, 0.21213204, -0.21213204, 0, 0.21213204, 0.21213204, 0, 0.5177398, 0)
 
-[node name="gift_1" parent="moving_object/gift_for_u" index="0" unique_id=1467517833]
+[node name="gift_1" parent="moving_object/gift_for_u" index="0" unique_id=96504346]
 visible = false
 
-[node name="gift_3" parent="moving_object/gift_for_u" index="2" unique_id=620927072]
+[node name="gift_3" parent="moving_object/gift_for_u" index="2" unique_id=2084314103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 visible = false
 
-[node name="gift_4" parent="moving_object/gift_for_u" index="3" unique_id=1866104430]
+[node name="gift_4" parent="moving_object/gift_for_u" index="3" unique_id=1250034377]
 visible = false
 
-[node name="gift_5" parent="moving_object/gift_for_u" index="4" unique_id=1357949847]
+[node name="gift_5" parent="moving_object/gift_for_u" index="4" unique_id=48345438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24033213, -0.63222384)
 visible = false
 

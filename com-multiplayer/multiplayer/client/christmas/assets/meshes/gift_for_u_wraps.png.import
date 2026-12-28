@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfmx7cnws7581"
-path.s3tc="res://.godot/imported/gift_for_u_wraps.png-a43d675b4b7ec7a880bd4de61aa8cc85.s3tc.ctex"
-path.etc2="res://.godot/imported/gift_for_u_wraps.png-a43d675b4b7ec7a880bd4de61aa8cc85.etc2.ctex"
+path.s3tc="res://.godot/imported/gift_for_u_wraps.png-0f5f517fd15142c954898b30c0083213.s3tc.ctex"
+path.etc2="res://.godot/imported/gift_for_u_wraps.png-0f5f517fd15142c954898b30c0083213.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,14 +15,13 @@ generator_parameters={
 
 [deps]
 
-source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps.png"
-dest_files=["res://.godot/imported/gift_for_u_wraps.png-a43d675b4b7ec7a880bd4de61aa8cc85.s3tc.ctex", "res://.godot/imported/gift_for_u_wraps.png-a43d675b4b7ec7a880bd4de61aa8cc85.etc2.ctex"]
+source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u_wraps.png"
+dest_files=["res://.godot/imported/gift_for_u_wraps.png-0f5f517fd15142c954898b30c0083213.s3tc.ctex", "res://.godot/imported/gift_for_u_wraps.png-0f5f517fd15142c954898b30c0083213.etc2.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
-compress/high_quality_mode=0
 compress/lossy_quality=1.0
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -31,8 +30,6 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

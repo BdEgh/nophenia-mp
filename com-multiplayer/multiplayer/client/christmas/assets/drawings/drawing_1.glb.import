@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dli1n7humdgbj"
-path="res://.godot/imported/candle.glb-570f9e6678a40a94f24b48ee3a46f8b5.scn"
+uid="uid://cbuo7gpm0rtyr"
+path="res://.godot/imported/drawing_1.glb-5e1c0841e3803ad1483bb6d2c6558118.scn"
 
 [deps]
 
-source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle.glb"
-dest_files=["res://.godot/imported/candle.glb-570f9e6678a40a94f24b48ee3a46f8b5.scn"]
+source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/drawings/drawing_1.glb"
+dest_files=["res://.godot/imported/drawing_1.glb-5e1c0841e3803ad1483bb6d2c6558118.scn"]
 
 [params]
 
@@ -17,7 +17,6 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
-mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

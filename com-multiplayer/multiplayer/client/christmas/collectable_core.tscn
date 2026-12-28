@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://m3j11j02ye8g"]
 
 [ext_resource type="Script" uid="uid://b65s2hj7fwqfn" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/collectable_core.gd" id="1_1iq88"]
-[ext_resource type="Texture2D" uid="uid://jwdp08cmt1xy" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png" id="2_60a1u"]
+[ext_resource type="PackedScene" uid="uid://cbosdomlm1csd" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/item_ui.tscn" id="2_60a1u"]
+[ext_resource type="Script" uid="uid://deurfkycqfoqm" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/text.gd" id="2_k5grg"]
 
 [sub_resource type="Gradient" id="Gradient_riwgj"]
 offsets = PackedFloat32Array(0.110874, 0.305085)
@@ -35,6 +36,7 @@ offset_bottom = -428.2727
 grow_vertical = 0
 scale = Vector2(0.6, 1.1)
 mouse_filter = 1
+script = ExtResource("2_k5grg")
 
 [node name="counter_outline" type="RichTextLabel" parent="counter" unique_id=172431225]
 unique_name_in_owner = true
@@ -179,21 +181,185 @@ scroll_active = false
 vertical_alignment = 2
 
 [node name="items" type="Control" parent="." unique_id=1633485385]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="texture_rect" type="TextureRect" parent="items" unique_id=1987056165]
-layout_mode = 0
-offset_left = 173.0
-offset_top = 489.0
-offset_right = 493.0
-offset_bottom = 809.0
-texture = ExtResource("2_60a1u")
-expand_mode = 2
-stretch_mode = 5
+[node name="sub_viewport_container" type="SubViewportContainer" parent="items" unique_id=288267368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="sub_viewport" type="SubViewport" parent="items/sub_viewport_container" unique_id=140362013]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(640, 480)
+render_target_update_mode = 4
+
+[node name="item_ui" parent="items/sub_viewport_container/sub_viewport" unique_id=1585560650 instance=ExtResource("2_60a1u")]
+unique_name_in_owner = true
+
+[node name="text" type="Control" parent="items" unique_id=1836142202]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 159.0
+offset_top = -73.99997
+offset_right = 365.00003
+offset_bottom = -26.272675
+grow_vertical = 0
+scale = Vector2(0.6, 1.1)
+mouse_filter = 1
+script = ExtResource("2_k5grg")
+
+[node name="text_outline" type="RichTextLabel" parent="items/text" unique_id=568601345]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 131.66667
+offset_top = 3.6363637
+offset_right = 437.66666
+offset_bottom = 3.636364
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0.22924557, 0.5132421, 0.30097598, 0.5882353)
+theme_override_constants/line_separation = 5
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "6/7"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="text_name" type="RichTextLabel" parent="items/text" unique_id=1955272359]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 131.66667
+offset_top = 3.6363637
+offset_right = 437.66666
+offset_bottom = 3.636364
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.22745098, 0.5137255, 0.3019608, 0.5882353)
+theme_override_constants/line_separation = 5
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "6/7"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="location_gradient" type="TextureRect" parent="items/text/text_name" unique_id=1884563313]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0000305
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_322xt")
+
+[node name="text_fade" type="RichTextLabel" parent="items/text" unique_id=85258887]
+self_modulate = Color(1, 1, 1, 0.313726)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 138.33339
+offset_top = -4.545454
+offset_right = 444.33334
+offset_bottom = -4.545456
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.156, 0.3432, 0.588235)
+theme_override_constants/line_separation = 5
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "6/7"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="text_fade3" type="RichTextLabel" parent="items/text" unique_id=653444097]
+self_modulate = Color(1, 1, 1, 0.0784314)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 151.66672
+offset_top = -12.727272
+offset_right = 457.66672
+offset_bottom = -12.727272
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.78, 0.156, 0.3432, 0.588235)
+theme_override_constants/line_separation = 5
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "6/7"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="text_fade2" type="RichTextLabel" parent="items/text" unique_id=469324847]
+self_modulate = Color(1, 1, 1, 0.196078)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 125.00004
+offset_top = 6.363636
+offset_right = 431.00003
+offset_bottom = 6.363636
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.1)
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.22745098, 0.5137255, 0.3019608, 0.5882353)
+theme_override_constants/line_separation = 5
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "6/7"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2

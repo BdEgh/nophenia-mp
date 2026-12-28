@@ -3,21 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jwdp08cmt1xy"
-path="res://.godot/imported/art_1.png-b71b93abacfcbd0507207e49950f51a2.ctex"
+path="res://.godot/imported/art_1.png-6e4bffb6bc697f4899d20ca78f220374.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png"
-dest_files=["res://.godot/imported/art_1.png-b71b93abacfcbd0507207e49950f51a2.ctex"]
+source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/art_1.png"
+dest_files=["res://.godot/imported/art_1.png-6e4bffb6bc697f4899d20ca78f220374.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
-compress/high_quality_mode=0
 compress/lossy_quality=1.0
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -26,8 +25,6 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

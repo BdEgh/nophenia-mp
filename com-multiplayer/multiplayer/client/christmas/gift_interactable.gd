@@ -49,7 +49,7 @@ func taken():
     await t.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT).finished
     
     self.queue_free()
-    mp.collectable.show_counter()
+    mp.collectable.show_counter_temp()
 
 func _ready() -> void:
     selected = selected

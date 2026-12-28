@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cbosdomlm1csd"]
+
+[ext_resource type="Script" uid="uid://b68icnwj5o64n" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/item_ui.gd" id="1_kpy4s"]
+[ext_resource type="Script" uid="uid://c72sn4sy7ordc" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/controller.gd" id="2_iokow"]
+[ext_resource type="Script" uid="uid://cw0hwppl0l8w4" path="res://mods-unpacked/com-multiplayer/multiplayer/client/patches/nia_patcher/simple_movement/moves/lissajous.gd" id="3_4gn3q"]
+
+[sub_resource type="Resource" id="Resource_inmn3"]
+script = ExtResource("3_4gn3q")
+frequency_y = 2.0
+frequency_z = 2.0
+speed = 0.4
+amplitude = 0.1
+metadata/_custom_type_script = "uid://cw0hwppl0l8w4"
+
+[sub_resource type="Environment" id="Environment_inmn3"]
+
+[node name="item_ui" type="Node3D" unique_id=1585560650]
+script = ExtResource("1_kpy4s")
+
+[node name="cam" type="Camera3D" parent="." unique_id=608533683]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
+fov = 48.5
+
+[node name="center" type="Node3D" parent="." unique_id=1717655367]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -6.643316e-09, 0.15198135)
+
+[node name="spot_light_3d" type="SpotLight3D" parent="." unique_id=2074301344]
+transform = Transform3D(0.60582197, -0.71461636, 0.34971872, 0.4189661, 0.6602341, 0.6233445, -0.6763484, -0.23111548, 0.6993844, 3.8308856, 9.150463, 8.763721)
+light_energy = 3.873
+spot_range = 32.0
+spot_angle = 22.5
+
+[node name="area_light_3d" type="AreaLight3D" parent="." unique_id=1563671673]
+transform = Transform3D(1, -1.2107194e-08, -1.4901163e-08, 1.2107194e-08, 1, 4.4408926e-16, 1.4901163e-08, -3.8857814e-16, 1, 0.8819767, 1.815217, 13.0156975)
+light_energy = 0.45
+area_range = 16.0
+area_attenuation = 0.05
+area_size = Vector2(0.905, 0.905)
+
+[node name="light" type="OmniLight3D" parent="." unique_id=1149703379]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.7569921, 1.4537593, 8.833173)
+light_energy = 2.147
+distance_fade_begin = 0.0
+omni_range = 10.0
+omni_attenuation = 0.7
+
+[node name="moving_object" type="Node3D" parent="." unique_id=530681752]
+script = ExtResource("2_iokow")
+move_enabled = true
+movement_patterns = [SubResource("Resource_inmn3")]
+metadata/_custom_type_script = "uid://c72sn4sy7ordc"
+
+[node name="item_holder" type="Node3D" parent="moving_object" unique_id=1353800471]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="world_environment" type="WorldEnvironment" parent="." unique_id=653524298]
+environment = SubResource("Environment_inmn3")

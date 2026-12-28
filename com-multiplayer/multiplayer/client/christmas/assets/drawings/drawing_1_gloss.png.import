@@ -2,24 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dygvxqneumoqa"
-path.s3tc="res://.godot/imported/candle_top.png-507f9934cf41e81530925ad3fd74b2b8.s3tc.ctex"
-path.etc2="res://.godot/imported/candle_top.png-507f9934cf41e81530925ad3fd74b2b8.etc2.ctex"
+uid="uid://c8xg42a7seaqm"
+path.s3tc="res://.godot/imported/drawing_1_gloss.png-980fdb73bafebbc47e9dffdcb69b7325.s3tc.ctex"
+path.etc2="res://.godot/imported/drawing_1_gloss.png-980fdb73bafebbc47e9dffdcb69b7325.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "9fbf892581109573e0402b55d16a8e84"
+}
 
 [deps]
 
-source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle_top.png"
-dest_files=["res://.godot/imported/candle_top.png-507f9934cf41e81530925ad3fd74b2b8.s3tc.ctex", "res://.godot/imported/candle_top.png-507f9934cf41e81530925ad3fd74b2b8.etc2.ctex"]
+source_file="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/drawings/drawing_1_gloss.png"
+dest_files=["res://.godot/imported/drawing_1_gloss.png-980fdb73bafebbc47e9dffdcb69b7325.s3tc.ctex", "res://.godot/imported/drawing_1_gloss.png-980fdb73bafebbc47e9dffdcb69b7325.etc2.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
-compress/high_quality_mode=0
 compress/lossy_quality=1.0
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -28,8 +30,6 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

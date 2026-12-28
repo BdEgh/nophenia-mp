@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://b2kehs7c5c4d2"]
 
 [ext_resource type="Script" uid="uid://djn3leg8ehtc0" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_static.gd" id="1_j1d0c"]
-[ext_resource type="PackedScene" uid="uid://t4hee6103spf" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u.glb" id="2_mretb"]
-[ext_resource type="Material" uid="uid://k1ustgpsldh8" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_you_mat.tres" id="3_mretb"]
-[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps.png" id="4_6nujg"]
-[ext_resource type="Texture2D" uid="uid://cb4upsj0qka57" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps_2.png" id="5_ix8ou"]
+[ext_resource type="PackedScene" uid="uid://t4hee6103spf" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u.glb" id="2_mretb"]
+[ext_resource type="Material" uid="uid://k1ustgpsldh8" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_you_mat.tres" id="3_mretb"]
+[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u_wraps.png" id="4_6nujg"]
+[ext_resource type="Texture2D" uid="uid://cb4upsj0qka57" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u_wraps_2.png" id="5_ix8ou"]
+
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_fagce"]
 _surfaces = [{

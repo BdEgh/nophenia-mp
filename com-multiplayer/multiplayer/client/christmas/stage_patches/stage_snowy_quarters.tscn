@@ -1,34 +1,31 @@
 [gd_scene format=3 uid="uid://bspevpbxlqepk"]
 
 [ext_resource type="PackedScene" uid="uid://bu6pn07ojxbx0" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_interactable.tscn" id="1_abaya"]
-[ext_resource type="Texture2D" uid="uid://jwdp08cmt1xy" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/art_1.png" id="2_egebc"]
-[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/art.gd" id="3_djywo"]
+[ext_resource type="PackedScene" uid="uid://dei4lpqq0bman" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/drawings/drawing_2.glb" id="2_fdfgg"]
+[ext_resource type="Script" uid="uid://bfu74ie36f3l2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/item_res.gd" id="3_djywo"]
 [ext_resource type="PackedScene" uid="uid://b2kehs7c5c4d2" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/gift_static.tscn" id="4_qhwhg"]
-[ext_resource type="PackedScene" uid="uid://dli1n7humdgbj" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle.glb" id="5_genqr"]
+[ext_resource type="PackedScene" uid="uid://dli1n7humdgbj" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/candle.glb" id="5_genqr"]
 [ext_resource type="Script" uid="uid://ghug2yhvl1jx" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/candle.gd" id="6_onx5l"]
-[ext_resource type="Texture2D" uid="uid://c86qtnyvsp2vp" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/candle_top_2.png" id="7_4a8av"]
+[ext_resource type="Texture2D" uid="uid://c86qtnyvsp2vp" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/candle_top_2.png" id="7_4a8av"]
 
 [sub_resource type="Resource" id="Resource_hpifw"]
 script = ExtResource("3_djywo")
-picture = ExtResource("2_egebc")
-author = "1"
+item = ExtResource("2_fdfgg")
+author = "1420-MHz"
 metadata/_custom_type_script = "uid://bfu74ie36f3l2"
 
 [sub_resource type="Resource" id="Resource_n8714"]
 script = ExtResource("3_djywo")
-picture = ExtResource("2_egebc")
 author = "2"
 metadata/_custom_type_script = "uid://bfu74ie36f3l2"
 
 [sub_resource type="Resource" id="Resource_45f05"]
 script = ExtResource("3_djywo")
-picture = ExtResource("2_egebc")
 author = "3"
 metadata/_custom_type_script = "uid://bfu74ie36f3l2"
 
 [sub_resource type="Resource" id="Resource_tf2gi"]
 script = ExtResource("3_djywo")
-picture = ExtResource("2_egebc")
 author = "4"
 metadata/_custom_type_script = "uid://bfu74ie36f3l2"
 
@@ -141,13 +138,13 @@ transform = Transform3D(0.45872328, -0.05580171, 0.49885783, 0.017863424, 0.6771
 transform = Transform3D(-0.04857691, 0, -0.84861094, 0, 0.85000014, 0, 0.84861094, 0, -0.04857691, -3.3495784, 0.19889535, -2.0837946)
 script = ExtResource("6_onx5l")
 
-[node name="Candle" parent="candle" index="0" unique_id=764480123]
+[node name="Candle" parent="candle" index="0" unique_id=679614522]
 transform = Transform3D(0.29815084, 0, 0.38253248, 0, 0.485, 0, -0.38253248, 0, 0.29815084, 0, 0, 0)
 
-[node name="Candle_long" parent="candle" index="1" unique_id=79051210]
+[node name="Candle_long" parent="candle" index="1" unique_id=1307096069]
 visible = false
 
-[node name="Candle_small" parent="candle" index="2" unique_id=153274100]
+[node name="Candle_small" parent="candle" index="2" unique_id=2120128629]
 visible = false
 
 [node name="timer" type="Timer" parent="candle" unique_id=1389990146]

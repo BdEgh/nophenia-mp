@@ -1,6 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://k1ustgpsldh8"]
 
-[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps.png" id="1_t7o35"]
+[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u_wraps.png" id="1_t7o35"]
+
 
 [resource]
 resource_name = "wraps"

@@ -1,6 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://th7ll2f26jsa"]
 
-[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/gift_for_u_wraps.png" id="1_deadd"]
+[ext_resource type="Texture2D" uid="uid://bfmx7cnws7581" path="res://mods-unpacked/com-multiplayer/multiplayer/client/christmas/assets/meshes/gift_for_u_wraps.png" id="1_deadd"]
+
 
 [sub_resource type="Shader" id="Shader_deadd"]
 code = "shader_type spatial;
