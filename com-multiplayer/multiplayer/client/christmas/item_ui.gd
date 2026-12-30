@@ -7,7 +7,7 @@ var skeleton_scene = load(get_script().resource_path.get_base_dir().path_join("s
 @onready var item_holder: Node3D = %item_holder
 var current_item: Node3D
 
-func instantiate_item(i_raw: PackedScene, dir: Vector2 = Vector2(0., 12.)) -> void:
+func instantiate_item(i_raw: PackedScene, dir: Vector2 = Vector2(0., -12.)) -> void:
     var cur = skeleton_scene.instantiate()
     current_item = cur
     item_holder.add_child(cur)

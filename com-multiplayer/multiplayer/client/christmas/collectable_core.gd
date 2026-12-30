@@ -24,9 +24,11 @@ func iterate(index = null):
     return ar[cur_idx]
 
 func show_collectable(index = null):
-    self.visible = true
-    
     var res: Resource = iterate(index)
+    if res == null:
+        print("try finding something first :p")
+        return
+    self.visible = true
     item_ui.instantiate_item(res.item)
     await show_text("Author: %s" % res.author)
 
@@ -41,6 +43,7 @@ func next():
     item_ui.instantiate_item(res.item, Vector2(15., 0.))
 
 func show_text(t: String):
+    await get_tree().create_timer(0.5).timeout
     %text.text = t
     %text.visible = true
     await create_tween().tween_property( %text, "modulate:a", 1.0, 0.6).from(0.0).finished

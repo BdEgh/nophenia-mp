@@ -14,14 +14,19 @@ var i_scene = load(get_script().resource_path.get_base_dir().path_join("../patch
 @export var selected := 0:
     set(v):
         selected = v
-        for i in items.size():
-            var enabled := (selected == i)
-            items[i].visible = enabled
-            if enabled:
-                add_interactable_to(items[i])
-            else:
-                var inter = items[i].get_node_or_null("patched_interactable")
-                if inter: inter.queue_free()
+        if is_node_ready():
+            _replace_model()
+
+func _replace_model():
+    
+    for i in items.size():
+        var enabled := (selected == i)
+        items[i].visible = enabled
+        if enabled:
+            add_interactable_to(items[i])
+        else:
+            var inter = items[i].get_node_or_null("patched_interactable")
+            if inter: inter.queue_free()
 
 func add_interactable_to(m: MeshInstance3D):
     if not i_scene: return
@@ -52,7 +57,7 @@ func taken():
     mp.collectable.show_counter_temp()
 
 func _ready() -> void:
-    selected = selected
+    _replace_model()
     var mp = get_tree().get_first_node_in_group("mp")
     if not OS.has_feature("editor"):
         var ar: Array = mp.mp_cfg.collected

@@ -90,6 +90,9 @@ func fetch_stage(_stage: String):
     var original_stage = "res://stage/%s.tscn" % _stage
     if FileAccess.file_exists(original_stage):
         return original_stage
+    
+    var stage_name = _stage.get_file().get_basename()
+    _stage = stage_name
     var mounted_stage = fetch_mounted_stage(_stage)
     if not mounted_stage:
         await download_and_load(_stage)
